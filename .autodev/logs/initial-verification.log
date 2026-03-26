@@ -1,0 +1,67 @@
+$ py -m pip install -r requirements.txt
+exit_code=0
+stdout:
+Requirement already satisfied: fastapi<1.0,>=0.115 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from -r requirements.txt (line 1)) (0.135.2)
+Requirement already satisfied: uvicorn<1.0,>=0.30 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.42.0)
+Requirement already satisfied: sqlalchemy<3.0,>=2.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from -r requirements.txt (line 3)) (2.0.46)
+Requirement already satisfied: pydantic<3.0,>=2.7 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from -r requirements.txt (line 4)) (2.12.5)
+Requirement already satisfied: pytest<9.0,>=8.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from -r requirements.txt (line 5)) (8.4.2)
+Requirement already satisfied: httpx<1.0,>=0.27 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from -r requirements.txt (line 6)) (0.28.1)
+Requirement already satisfied: starlette>=0.46.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (1.0.0)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (0.0.4)
+Requirement already satisfied: click>=7.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (8.3.1)
+Requirement already satisfied: h11>=0.8 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: greenlet>=1 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from sqlalchemy<3.0,>=2.0->-r requirements.txt (line 3)) (3.3.1)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pydantic<3.0,>=2.7->-r requirements.txt (line 4)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pydantic<3.0,>=2.7->-r requirements.txt (line 4)) (2.41.5)
+Requirement already satisfied: colorama>=0.4 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (2.3.0)
+Requirement already satisfied: packaging>=20 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (25.0)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (2.19.2)
+Requirement already satisfied: anyio in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (4.13.0)
+Requirement already satisfied: certifi in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (2026.1.4)
+Requirement already satisfied: httpcore==1.* in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (1.0.9)
+Requirement already satisfied: idna in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (3.11)
+Requirement already satisfied: httptools>=0.6.3 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.7.1)
+Requirement already satisfied: python-dotenv>=0.13 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (1.2.2)
+Requirement already satisfied: pyyaml>=5.1 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (6.0.3)
+Requirement already satisfied: watchfiles>=0.20 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in c:\users\lenovo\appdata\local\programs\python\python312\lib\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (16.0)
+stderr:
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\python.exe -m pip install --upgrade pip
+
+$ py -m pytest
+exit_code=0
+stdout:
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-8.4.2, pluggy-1.6.0
+rootdir: C:\Users\Lenovo\Documents\New project\autodev-factory\generated-projects\app-2
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.13.0
+collected 5 items
+
+tests\test_products.py .....                                             [100%]
+
+============================== 5 passed in 0.27s ==============================
+stderr:
+<empty>
+
+$ py -c "from main import app; print(app.title); print(any(r.path == '/api/v1/products' for r in app.routes))"
+exit_code=0
+stdout:
+Products API
+True
+stderr:
+<empty>
+
+$ py -c "from fastapi.testclient import TestClient; from main import app; c=TestClient(app); r=c.get('/openapi.json'); print(r.status_code)"
+exit_code=0
+stdout:
+200
+stderr:
+2026-03-26 21:58:31,228 INFO httpx - HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"

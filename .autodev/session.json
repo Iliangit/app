@@ -1,0 +1,237 @@
+{
+  "session_id": "1eed94e7-f224-4d46-9e6e-b75b62932880",
+  "repo_name": "app",
+  "project_dir": "C:\\Users\\Lenovo\\Documents\\New project\\autodev-factory\\generated-projects\\app-2",
+  "spec_text": "Техническое заданиена разработку API на FastAPI\nдля добавления и удаления продуктав базе данных SQLite\nДокумент\nТЗ API / FastAPI / SQLite\nВерсия\n1.0\nДата\n26.03.2026\nНазначение документа. Описать требования к REST API на FastAPI, которое позволяет создавать и удалять записи о продуктах в локальной базе данных SQLite.\n1. Цель и область применения\nAPI предназначено для управления сущностью «Продукт» в базе данных SQLite.\nСервис используется внутренними системами или административным интерфейсом.\nВ рамках данной версии реализуются только операции добавления и удаления продукта.\n2. Технологический стек\nЯзык: Python 3.11+.\nВеб-фреймворк: FastAPI.\nСервер запуска: Uvicorn.\nХранение данных: SQLite.\nORM/доступ к БД: SQLAlchemy 2.x или эквивалентный слой доступа.\nФормат обмена: JSON.\n3. Сущность «Продукт»\nПоле\nТип\nОбязательность\nОписание\nid\nINTEGER\nДа\nУникальный идентификатор продукта, первичный ключ, автоинкремент.\nname\nTEXT\nДа\nНазвание продукта. Не пустое, длина от 1 до 255 символов.\nprice\nREAL\nДа\nЦена продукта. Значение больше 0.\ndescription\nTEXT\nНет\nКраткое описание продукта. Может быть пустым или NULL.\n4. Требования к API\n4.1. Общие требования\nAPI должно поддерживать версионирование через префикс /api/v1.\nВсе ответы API возвращаются в формате application/json.\nОшибки должны возвращаться со стандартными HTTP-статусами и читаемым телом ответа.\nСервис должен быть документирован через Swagger UI (/docs) и OpenAPI (/openapi.json).\n4.2. Метод добавления продукта\nHTTP-метод: POST\nURL: /api/v1/products\nНазначение: создать новый продукт в базе данных.\nТело запроса:\n{  \"name\": \"Ноутбук\",  \"price\": 79999.99,  \"description\": \"15-дюймовая модель для офиса\"}\nУспешный ответ: 201 Created\n{  \"id\": 1,  \"name\": \"Ноутбук\",  \"price\": 79999.99,  \"description\": \"15-дюймовая модель для офиса\"}\nПравила валидации:\nname: обязательное поле, строка, не пустая.\nprice: обязательное поле, число больше 0.\ndescription: необязательное поле, строка или NULL.\nПри невалидных данных возвращается 422 Unprocessable Entity.\n4.3. Метод удаления продукта\nHTTP-метод: DELETE\nURL: /api/v1/products/{product_id}\nНазначение: удалить продукт по идентификатору.\nПараметр пути: product_id — целое положительное число.\nУспешный ответ: 200 OK\n{  \"message\": \"Product deleted successfully\",  \"product_id\": 1}\nЕсли продукт не найден: 404 Not Found\n5. Логика работы с БД\nПри старте приложения должна выполняться инициализация базы данных и создание таблицы products при её отсутствии.\nПри добавлении продукта запись сохраняется в таблицу products.\nПри удалении продукта сервис сначала проверяет наличие записи по id, затем удаляет её.\nВсе операции должны выполняться в транзакции.\n6. Нефункциональные требования\nКод должен быть структурирован по слоям: роуты, схемы Pydantic, модели БД, сервисный слой.\nНеобходимо покрыть базовые сценарии unit- или integration-тестами.\nЛоги ошибок должны фиксироваться в консоли или файле приложения.\nРешение должно запускаться локально одной командой через Uvicorn.\n7. Коды ответов API\nКод\nКогда возвращается\nКомментарий\n201\nПродукт успешно создан\nPOST /products\n200\nПродукт успешно удалён\nDELETE /products/{id}\n404\nПродукт не найден\nУдаление несуществующего id\n422\nОшибка валидации\nНекорректное тело запроса или path-параметр\n500\nВнутренняя ошибка сервера\nНеобработанное исключение\n8. Критерии приёмки\nPOST /api/v1/products создаёт запись в SQLite и возвращает созданный объект с id.\nDELETE /api/v1/products/{product_id} удаляет существующую запись и возвращает подтверждение.\nПри удалении несуществующего продукта API возвращает 404.\nSwagger-документация формируется автоматически и отображает обе операции.\nПриложение стабильно запускается локально и работает без внешней СУБД.\n9. Дополнительно\nРекомендуемая структура проекта: main.py, models.py, schemas.py, database.py, routers/products.py, services/products.py, tests/.",
+  "created_at": "2026-03-26T18:56:44.756154Z",
+  "updated_at": "2026-03-26T18:58:31.445523Z",
+  "remote_url": "https://github.com/Iliangit/app.git",
+  "plan": {
+    "project_name": "app",
+    "summary": "FastAPI service for creating and deleting products in a local SQLite database, with SQLAlchemy 2.x persistence, API versioning under /api/v1, automatic OpenAPI docs, structured layers (routes, schemas, models, services), logging, and automated tests for core success and error scenarios.",
+    "stack": [
+      "Python 3.11+",
+      "FastAPI",
+      "Uvicorn",
+      "SQLAlchemy 2.x",
+      "SQLite",
+      "Pydantic",
+      "Pytest",
+      "httpx"
+    ],
+    "assumptions": [
+      "The repository will be implemented as a small single-service backend without frontend code.",
+      "Python dependency management will use a simple requirements.txt file for compatibility and minimal setup.",
+      "The SQLite database file will live in the repository root as app.db by default, with tests using a separate temporary SQLite database.",
+      "SQLAlchemy declarative models and session management will be used instead of raw sqlite3 calls to satisfy the layered architecture requirement.",
+      "Validation will rely primarily on FastAPI and Pydantic so invalid request bodies and invalid path parameters naturally return 422.",
+      "A global exception handler is not strictly required, but logging and standard FastAPI error responses will be included; unexpected errors should still surface as 500 responses.",
+      "Database initialization will run during FastAPI startup using lifespan or startup event logic so the products table is created automatically.",
+      "Tests will be integration-oriented because they verify API behavior, validation, DB writes, and delete semantics more directly than isolated unit tests.",
+      "The app should be runnable locally with a single Uvicorn command from the repository root."
+    ],
+    "architecture": [
+      "main.py creates the FastAPI application, configures logging, initializes the database on startup, and mounts the versioned router.",
+      "database.py holds engine, session factory, declarative base, and table initialization helpers.",
+      "models.py defines the SQLAlchemy Product table with id, name, price, and description columns.",
+      "schemas.py defines request and response Pydantic models, including validation constraints for product creation and delete responses.",
+      "services/products.py encapsulates transactional create and delete business logic and raises domain-appropriate HTTP errors for missing products.",
+      "routers/products.py exposes POST /api/v1/products and DELETE /api/v1/products/{product_id} endpoints and delegates database operations to the service layer.",
+      "tests/ use FastAPI TestClient with dependency-safe test database setup to verify create, delete, not-found, and validation scenarios.",
+      "Configuration stays intentionally lightweight; environment variables can be added later, but the initial version uses sane defaults to keep local startup simple."
+    ],
+    "repo_files": [
+      {
+        "path": "requirements.txt",
+        "purpose": "Runtime and test dependencies for FastAPI, Uvicorn, SQLAlchemy, pytest, and httpx.",
+        "required": true
+      },
+      {
+        "path": "README.md",
+        "purpose": "Project overview, setup, run instructions, API summary, and testing guidance.",
+        "required": true
+      },
+      {
+        "path": ".gitignore",
+        "purpose": "Ignore Python cache files, virtual environments, test caches, and SQLite database artifacts.",
+        "required": true
+      },
+      {
+        "path": "main.py",
+        "purpose": "Application entrypoint that builds the FastAPI app, configures startup initialization, logging, and router registration.",
+        "required": true
+      },
+      {
+        "path": "database.py",
+        "purpose": "SQLAlchemy engine, session maker, base model, database path configuration, and table initialization helpers.",
+        "required": true
+      },
+      {
+        "path": "models.py",
+        "purpose": "SQLAlchemy Product model mapped to the products table.",
+        "required": true
+      },
+      {
+        "path": "schemas.py",
+        "purpose": "Pydantic schemas for product creation, product response, and delete response.",
+        "required": true
+      },
+      {
+        "path": "routers/__init__.py",
+        "purpose": "Package marker for API routers.",
+        "required": true
+      },
+      {
+        "path": "routers/products.py",
+        "purpose": "Versioned FastAPI endpoints for creating and deleting products.",
+        "required": true
+      },
+      {
+        "path": "services/__init__.py",
+        "purpose": "Package marker for service-layer modules.",
+        "required": true
+      },
+      {
+        "path": "services/products.py",
+        "purpose": "Transactional service functions for product creation and deletion with missing-record handling.",
+        "required": true
+      },
+      {
+        "path": "tests/conftest.py",
+        "purpose": "Pytest fixtures for isolated test database setup and FastAPI test client creation.",
+        "required": true
+      },
+      {
+        "path": "tests/test_products.py",
+        "purpose": "Integration tests covering successful creation, successful deletion, 404 on missing product, and 422 validation cases.",
+        "required": true
+      },
+      {
+        "path": "pytest.ini",
+        "purpose": "Pytest configuration for cleaner test discovery and output.",
+        "required": false
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "purpose": "CI workflow to install dependencies and run tests on push and pull request events.",
+        "required": false
+      }
+    ],
+    "batches": [
+      {
+        "name": "Project scaffolding and dependency setup",
+        "goal": "Create the repository foundation, dependency list, ignore rules, and basic usage documentation so the project can be installed and understood.",
+        "file_paths": [
+          "requirements.txt",
+          "README.md",
+          ".gitignore",
+          "pytest.ini"
+        ],
+        "verification_commands": [
+          "python -m pip install -r requirements.txt",
+          "pytest --version"
+        ]
+      },
+      {
+        "name": "Database and domain model layer",
+        "goal": "Implement SQLite connectivity, SQLAlchemy base/session management, and the Product ORM plus Pydantic schemas.",
+        "file_paths": [
+          "database.py",
+          "models.py",
+          "schemas.py"
+        ],
+        "verification_commands": [
+          "python -c \"from database import Base, engine; import models; Base.metadata.create_all(bind=engine); print('db-init-ok')\""
+        ]
+      },
+      {
+        "name": "Service and API routing",
+        "goal": "Add FastAPI app wiring, startup initialization, versioned product endpoints, logging, and transactional create/delete logic.",
+        "file_paths": [
+          "main.py",
+          "routers/__init__.py",
+          "routers/products.py",
+          "services/__init__.py",
+          "services/products.py"
+        ],
+        "verification_commands": [
+          "python -c \"from main import app; routes=[r.path for r in app.routes]; print('/api/v1/products' in routes)\""
+        ]
+      },
+      {
+        "name": "Automated tests and CI",
+        "goal": "Add integration tests and CI automation to verify create, delete, not-found, and validation behavior from the repository root.",
+        "file_paths": [
+          "tests/conftest.py",
+          "tests/test_products.py",
+          ".github/workflows/ci.yml"
+        ],
+        "verification_commands": [
+          "pytest"
+        ]
+      }
+    ],
+    "setup_commands": [
+      "python -m pip install -r requirements.txt"
+    ],
+    "final_checks": [
+      "pytest",
+      "python -c \"from main import app; print(app.title); print(any(r.path == '/api/v1/products' for r in app.routes))\"",
+      "python -c \"from fastapi.testclient import TestClient; from main import app; c=TestClient(app); r=c.get('/openapi.json'); print(r.status_code)\""
+    ],
+    "commit_message": "Initial FastAPI SQLite products API implementation plan"
+  },
+  "events": [
+    {
+      "timestamp": "2026-03-26T18:58:31.445523Z",
+      "kind": "run",
+      "summary": "FastAPI service for creating and deleting products in a local SQLite database, with SQLAlchemy 2.x persistence, API versioning under /api/v1, automatic OpenAPI docs, structured layers (routes, schemas, models, services), logging, and automated tests for core success and error scenarios.",
+      "changed_files": [
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "README.md",
+        "database.py",
+        "main.py",
+        "models.py",
+        "pytest.ini",
+        "requirements.txt",
+        "routers/products.py",
+        "schemas.py",
+        "services/products.py",
+        "tests/conftest.py",
+        "tests/test_products.py"
+      ],
+      "command_results": [
+        {
+          "command": "py -m pip install -r requirements.txt",
+          "returncode": 0,
+          "stdout": "Requirement already satisfied: fastapi<1.0,>=0.115 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from -r requirements.txt (line 1)) (0.135.2)\nRequirement already satisfied: uvicorn<1.0,>=0.30 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.42.0)\nRequirement already satisfied: sqlalchemy<3.0,>=2.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from -r requirements.txt (line 3)) (2.0.46)\nRequirement already satisfied: pydantic<3.0,>=2.7 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from -r requirements.txt (line 4)) (2.12.5)\nRequirement already satisfied: pytest<9.0,>=8.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from -r requirements.txt (line 5)) (8.4.2)\nRequirement already satisfied: httpx<1.0,>=0.27 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from -r requirements.txt (line 6)) (0.28.1)\nRequirement already satisfied: starlette>=0.46.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (1.0.0)\nRequirement already satisfied: typing-extensions>=4.8.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (4.15.0)\nRequirement already satisfied: typing-inspection>=0.4.2 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (0.4.2)\nRequirement already satisfied: annotated-doc>=0.0.2 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from fastapi<1.0,>=0.115->-r requirements.txt (line 1)) (0.0.4)\nRequirement already satisfied: click>=7.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (8.3.1)\nRequirement already satisfied: h11>=0.8 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.16.0)\nRequirement already satisfied: greenlet>=1 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from sqlalchemy<3.0,>=2.0->-r requirements.txt (line 3)) (3.3.1)\nRequirement already satisfied: annotated-types>=0.6.0 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pydantic<3.0,>=2.7->-r requirements.txt (line 4)) (0.7.0)\nRequirement already satisfied: pydantic-core==2.41.5 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pydantic<3.0,>=2.7->-r requirements.txt (line 4)) (2.41.5)\nRequirement already satisfied: colorama>=0.4 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (0.4.6)\nRequirement already satisfied: iniconfig>=1 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (2.3.0)\nRequirement already satisfied: packaging>=20 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (25.0)\nRequirement already satisfied: pluggy<2,>=1.5 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (1.6.0)\nRequirement already satisfied: pygments>=2.7.2 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 5)) (2.19.2)\nRequirement already satisfied: anyio in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (4.13.0)\nRequirement already satisfied: certifi in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (2026.1.4)\nRequirement already satisfied: httpcore==1.* in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (1.0.9)\nRequirement already satisfied: idna in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from httpx<1.0,>=0.27->-r requirements.txt (line 6)) (3.11)\nRequirement already satisfied: httptools>=0.6.3 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (0.7.1)\nRequirement already satisfied: python-dotenv>=0.13 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (1.2.2)\nRequirement already satisfied: pyyaml>=5.1 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (6.0.3)\nRequirement already satisfied: watchfiles>=0.20 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (1.1.1)\nRequirement already satisfied: websockets>=10.4 in c:\\users\\lenovo\\appdata\\local\\programs\\python\\python312\\lib\\site-packages (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2)) (16.0)\n",
+          "stderr": "\n[notice] A new release of pip is available: 24.0 -> 26.0.1\n[notice] To update, run: C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pip install --upgrade pip\n",
+          "duration_seconds": 1.2296838000002026
+        },
+        {
+          "command": "py -m pytest",
+          "returncode": 0,
+          "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.3, pytest-8.4.2, pluggy-1.6.0\nrootdir: C:\\Users\\Lenovo\\Documents\\New project\\autodev-factory\\generated-projects\\app-2\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: anyio-4.13.0\ncollected 5 items\n\ntests\\test_products.py .....                                             [100%]\n\n============================== 5 passed in 0.27s ==============================\n",
+          "stderr": "",
+          "duration_seconds": 1.4211162000001423
+        },
+        {
+          "command": "py -c \"from main import app; print(app.title); print(any(r.path == '/api/v1/products' for r in app.routes))\"",
+          "returncode": 0,
+          "stdout": "Products API\nTrue\n",
+          "stderr": "",
+          "duration_seconds": 0.6346395999999004
+        },
+        {
+          "command": "py -c \"from fastapi.testclient import TestClient; from main import app; c=TestClient(app); r=c.get('/openapi.json'); print(r.status_code)\"",
+          "returncode": 0,
+          "stdout": "200\n",
+          "stderr": "2026-03-26 21:58:31,228 INFO httpx - HTTP Request: GET http://testserver/openapi.json \"HTTP/1.1 200 OK\"\n",
+          "duration_seconds": 0.7419974999993428
+        }
+      ],
+      "commit_sha": null
+    }
+  ]
+}
